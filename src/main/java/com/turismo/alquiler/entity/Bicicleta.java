@@ -7,6 +7,7 @@ import com.turismo.alquiler.enums.EstadoBicicleta;
 import com.turismo.alquiler.enums.TipoBicicleta;
 // Anotaciones de Spring Data MongoDB para mapear documentos.
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 // Excluye el campo de la serialización JSON para evitar referencia circular.
@@ -42,6 +43,7 @@ public class Bicicleta {
     private LocalDateTime fechaCreacion;
 
     // Historial referencial en memoria. Los alquileres reales se guardan en su coleccion.
+    @Transient
     @JsonIgnore
     private List<Alquiler> alquileres = new ArrayList<>();
 

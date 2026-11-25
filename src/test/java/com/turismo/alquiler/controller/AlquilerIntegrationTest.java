@@ -70,7 +70,7 @@ class AlquilerIntegrationTest {
             .andReturn();
 
         String responseBody = result.getResponse().getContentAsString();
-        Long alquilerId = objectMapper.readTree(responseBody).get("id").asLong();
+        String alquilerId = objectMapper.readTree(responseBody).get("id").asText();
 
         // 3. Verificar que la bicicleta está alquilada
         mockMvc.perform(get("/api/bicicletas/BIC-INT-001"))
@@ -114,7 +114,7 @@ class AlquilerIntegrationTest {
             .andExpect(status().isCreated())
             .andReturn();
 
-        Long alquilerId = objectMapper.readTree(result.getResponse().getContentAsString()).get("id").asLong();
+        String alquilerId = objectMapper.readTree(result.getResponse().getContentAsString()).get("id").asText();
 
         FinalizarAlquilerRequest finalizarRequest = new FinalizarAlquilerRequest(
             LocalDateTime.of(2026, 4, 28, 13, 20) // 3h 20min después
