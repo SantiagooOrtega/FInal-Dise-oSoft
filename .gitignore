@@ -41,5 +41,13 @@ mvnw.cmd
 .DS_Store
 Thumbs.db
 
-### Proyecto ###
-README.md
+### Vaadin (archivos generados) ###
+frontend/
+node_modules/
+package.json
+package-lock.json
+vite.config.ts
+vite.generated.ts
+tsconfig.json
+types.d.ts
+src/main/bundles/

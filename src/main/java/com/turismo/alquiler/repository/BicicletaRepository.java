@@ -1,4 +1,4 @@
-// Paquete de repositorios: acceso a datos con Spring Data JPA.
+// Paquete de repositorios: acceso a datos con Spring Data MongoDB.
 package com.turismo.alquiler.repository;
 
 // Entidad administrada por este repositorio.

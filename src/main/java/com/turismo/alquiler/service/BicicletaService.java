@@ -3,7 +3,7 @@ package com.turismo.alquiler.service;
 
 // DTO usado para responder datos de bicicleta al cliente.
 import com.turismo.alquiler.dto.BicicletaDTO;
-// Entidad JPA que representa una fila de la tabla bicicleta.
+// Entidad que representa un documento de la colección bicicletas.
 import com.turismo.alquiler.entity.Bicicleta;
 // Enum con los estados posibles de una bicicleta.
 import com.turismo.alquiler.enums.EstadoBicicleta;
@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
 @Transactional
 public class BicicletaService {
 
-    // Repositorio inyectado; Spring Data JPA crea la implementacion automaticamente.
+    // Repositorio inyectado; Spring Data MongoDB crea la implementacion automaticamente.
     @Autowired
     private BicicletaRepository bicicletaRepository;
 

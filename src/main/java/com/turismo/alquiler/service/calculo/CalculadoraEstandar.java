@@ -13,11 +13,11 @@ import java.time.LocalDateTime;
  * Aplica las reglas de negocio RN-02 y RN-03 del caso de estudio.
  *
  * POLIMORFISMO: Implementa CalculadoraCosto. Si en el futuro se necesita
- *   una CalculadoraConDescuento o CalculadoraTemporada, solo se crea otra
+ *   otra regla de cobro, solo se crea otra
  *   clase que implemente la misma interfaz y se inyecta sin tocar el servicio.
  *
  * HERENCIA INDIRECTA: Recibe un VehiculoAlquilable; al llamar vehiculo.getTarifaHora()
- *   se ejecuta el método polimórfico de la subclase concreta (Bicicleta, Patineta…).
+ *   se ejecuta el método polimórfico de la subclase concreta (BicicletaAlquilable).
  */
 @Component
 public class CalculadoraEstandar implements CalculadoraCosto {

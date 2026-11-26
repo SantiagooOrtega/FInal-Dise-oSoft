@@ -14,7 +14,7 @@ import java.math.BigDecimal;
  * POLIMORFISMO: Sobreescribe getTarifaHora() y getDescripcion() con
  *               comportamiento específico para bicicletas.
  *
- * NOTA: Esta clase del modelo (model) es diferente a la entidad JPA (entity).
+ * NOTA: Esta clase del modelo (model) es diferente a la entidad de MongoDB (entity).
  *       El modelo encapsula reglas de dominio puras; la entidad maneja persistencia.
  *       El servicio BicicletaService los coordina.
  */
@@ -36,7 +36,7 @@ public class BicicletaAlquilable extends VehiculoAlquilable {
     /**
      * Devuelve la tarifa por hora según el TipoBicicleta.
      * POLIMORFISMO: este método tiene una implementación distinta en cada
-     * subclase de VehiculoAlquilable (BicicletaAlquilable, PatinetaAlquilable…)
+     * subclase de VehiculoAlquilable (hoy BicicletaAlquilable).
      *
      * Para bicicletas la tarifa viene directamente del enum TipoBicicleta.
      */
@@ -48,7 +48,7 @@ public class BicicletaAlquilable extends VehiculoAlquilable {
 
     /**
      * Descripción legible del vehículo para logs, errores y respuestas.
-     * POLIMORFISMO: PatinetaAlquilable diría "Patineta eléctrica", etc.
+     * POLIMORFISMO: otra subclase de VehiculoAlquilable daría su propia descripción.
      */
     @Override
     public String getDescripcion() {

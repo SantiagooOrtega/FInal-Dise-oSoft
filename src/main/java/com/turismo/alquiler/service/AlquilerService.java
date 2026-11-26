@@ -26,10 +26,10 @@ import java.util.stream.Collectors;
  * Servicio central de alquileres.
  *
  * HERENCIA + POLIMORFISMO en acción:
- *   - Convierte la entidad JPA Bicicleta en un VehiculoAlquilable (BicicletaAlquilable),
+ *   - Convierte la entidad Bicicleta (documento de MongoDB) en un VehiculoAlquilable (BicicletaAlquilable),
  *     que hereda comportamiento de la clase abstracta.
  *   - Delega el cálculo de costos a CalculadoraCosto (interfaz polimórfica).
- *     Si mañana se necesita CalculadoraConDescuento, solo se cambia la inyección.
+ *     Si mañana se necesita otra regla de cobro, solo se agrega otra implementación.
  *
  * ARQUITECTURA POR CAPAS:
  *   Controller → AlquilerService → {BicicletaService, CalculadoraCosto, AlquilerRepository}
@@ -58,7 +58,7 @@ public class AlquilerService {
     public AlquilerDTO iniciarAlquiler(String codigoBicicleta, String cliente,
                                        LocalDateTime horaInicio, int duracionEstimadaHoras) {
 
-        // 1. Obtener entidad JPA desde la capa de datos.
+        // 1. Obtener la entidad desde la capa de datos (MongoDB).
         Bicicleta bicicleta = bicicletaService.obtenerPorCodigo(codigoBicicleta);
 
         // 2. Construir el modelo de dominio (HERENCIA).
@@ -116,8 +116,8 @@ public class AlquilerService {
         );
 
         // 4. Calcular costos usando la calculadora polimórfica (CalculadoraCosto).
-        //    POLIMORFISMO DE INTERFAZ: calculadoraCosto puede ser CalculadoraEstandar
-        //    o CalculadoraConDescuento sin que este servicio cambie.
+        //    POLIMORFISMO DE INTERFAZ: el servicio depende de CalculadoraCosto
+        //    y no de la clase concreta (CalculadoraEstandar) que Spring inyecta.
         BigDecimal costoBase = calculadoraCosto.calcularCostoBase(
             vehiculo, alquiler.getHoraInicio(), horaFinReal);
 

@@ -1,4 +1,4 @@
-// Paquete de entidades: clases que Hibernate convierte en tablas.
+// Paquete de entidades: clases que Spring Data convierte en documentos de MongoDB.
 package com.turismo.alquiler.entity;
 
 // Estado actual de la bicicleta.

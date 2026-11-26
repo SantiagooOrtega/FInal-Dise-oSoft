@@ -9,7 +9,6 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
-import io.swagger.v3.oas.models.info.License;
 // Bean registra metodos productores de objetos administrados por Spring.
 import org.springframework.context.annotation.Bean;
 // Configuration indica que esta clase declara configuracion de Spring.
@@ -42,9 +41,6 @@ public class AppConfig {
                     "calcular costos automáticamente según tipo y aplicar multas por retraso.")
                 .version("1.0.0")
                 .contact(new Contact()
-                    .name("Jacobo Solarte")
-                    .email("contacto@turismo.com"))
-                .license(new License()
-                    .name("Prueba Técnica")));
+                    .name("Santiago Ortega Bolaños")));
     }
 }

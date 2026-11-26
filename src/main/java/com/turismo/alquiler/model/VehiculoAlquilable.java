@@ -41,7 +41,7 @@ public abstract class VehiculoAlquilable {
     /**
      * Devuelve la tarifa por hora en pesos.
      * Cada subclase la calcula según sus propias reglas de negocio.
-     * POLIMORFISMO: Bicicleta, Patineta, Scooter pueden tener fórmulas distintas.
+     * POLIMORFISMO: cada subclase de VehiculoAlquilable puede tener una fórmula distinta.
      */
     public abstract BigDecimal getTarifaHora();
 
